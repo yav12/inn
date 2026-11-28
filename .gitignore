@@ -223,3 +223,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+#ignore the card file cuz it has my stuff
+card.json
