@@ -226,3 +226,5 @@ __marimo__/
 
 #ignore the card file cuz it has my stuff
 card.json
+#ignore my gimp project
+*.xcf
