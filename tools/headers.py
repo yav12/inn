@@ -56,13 +56,26 @@ common_headers = {
     "sk-language": "zh-tw",
 }
 
+wiki_headers = {
+    "Accept": "*/*",
+    "Accept-Language": "en-US,en;q=0.9",
+    "Content-Type": "application/json",
+    "Origin": "https://wiki.skport.com",
+    "Referer": "https://wiki.skport.com/",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "same-site",
+    "sk-language": "en",
+    "User-Agent": code_headers["User-Agent"],
+}
+
 
 def sign_request(path: str, salt: str, body: str = "") -> dict[str, str]:
     timestamp = str(int(time.time()))
     header_json = {
         "platform": "3",
         "timestamp": timestamp,
-        "dId": code_headers["x-deviceid"],
+        "dId": "",
         "vName": "1.0.0",
     }
     header_json_text = json.dumps(

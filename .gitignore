@@ -227,5 +227,6 @@ __marimo__/
 #ignore the certain files cuz it has my stuff
 card.json
 wiki.json
+*.har
 #ignore my gimp project
 *.xcf
