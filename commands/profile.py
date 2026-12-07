@@ -13,11 +13,11 @@ async def profile(interaction: discord.Interaction):
     await interaction.response.defer(thinking=True)
 
     project_dir = Path(__file__).resolve().parents[1]
-    pfp_script = project_dir / "pfp.py"
+    fetch_script = project_dir / "tools" / "fetch.py"
 
     result = await asyncio.to_thread(
         subprocess.run,
-        [sys.executable, str(pfp_script)],
+        [sys.executable, str(fetch_script)],
         cwd=project_dir,
         capture_output=True,
         text=True,
@@ -33,6 +33,6 @@ async def profile(interaction: discord.Interaction):
     card_path = project_dir / "card.json"
     with card_path.open("r", encoding="utf-8") as f:
         card_data = json.load(f)
-    profile_embed = discord.Embed(title="Mystic Endfield Profile picture")
+    profile_embed = discord.Embed(title="Mystic's Endfield Profile picture")
     profile_embed.set_image(url=card_data["data"]["detail"]["base"]["avatarUrl"])
     await interaction.followup.send(embed=profile_embed)

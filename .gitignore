@@ -224,7 +224,8 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-#ignore the card file cuz it has my stuff
+#ignore the certain files cuz it has my stuff
 card.json
+wiki.json
 #ignore my gimp project
 *.xcf

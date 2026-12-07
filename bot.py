@@ -4,6 +4,7 @@ from dotenv import load_dotenv
 
 from commands.endmin import endmin
 from commands.profile import profile
+from commands.wiki import wiki
 
 load_dotenv()
 
@@ -34,7 +35,7 @@ client = MyClient(intents=intents)
 # commands
 client.tree.add_command(endmin)
 client.tree.add_command(profile)
-
+client.tree.add_command(wiki)
 
 # turn on the bot yippee
 @client.event
