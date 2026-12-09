@@ -1,12 +1,22 @@
 # checks the last time certain files were updated so you dont make useless requests
 
 import os
+from pathlib import Path
 from time import time
 
-def card():
-    """has the card been updated in the last minute?"""
-    return os.path.getmtime("card.json") > time() - 60
+project_dir = Path(__file__).resolve().parents[1]
+
+
+def profile_check():
+    """has the profile been updated in the last minute?"""
+    try:
+        return os.path.getmtime(project_dir / "cache" / "profile.json") > time() - 60
+    except OSError:
+        return False
 
 def wiki():
     """has the wiki file been updated in the last hour?"""
-    return os.path.getmtime("wiki.json") > time() - 3600
+    try:
+        return os.path.getmtime(project_dir / "cache" / "wiki.json") > time() - 3600
+    except OSError:
+        return False

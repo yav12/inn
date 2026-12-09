@@ -5,36 +5,35 @@ import hashlib
 import os
 
 from time import time
-from headers import headers
+from . headers import headers
 
 # different post request information
 # all this needs to be changed to not my token at some point
 
-def authenticate(login_required: bool = True, token: str | None = None):
+def authenticate(session: requests.Session, login_required: bool = True, token: str | None = None):
     """get the required signing information for post reqests to skport api"""
     
-    session = requests.Session()
     account_token = token or os.environ["SKPORT_ACCOUNT_TOKEN"]
     
     #check if its a valid token
     valid = session.get(
-        f"https://as.gryphline.com/user/info/v1/basic?token={account_token}", headers=headers.skport_headers)
+        f"https://as.gryphline.com/user/info/v1/basic?token={account_token}", headers=headers.skport)
     if valid.status_code != 200:
         if login_required:
             raise ValueError("Invalid token, please check your .env file")
         else:
-            return None, None, None
+            return str(None), str(None)
     
     # get oauth2 code
-    code = session.post("", json={
+    code = session.post("https://as.gryphline.com/user/oauth2/v2/grant", json={
         "token": account_token,
         "appCode": "6eb76d4e13aa36e6",
-        "type": 0}, headers=headers.code_headers)
+        "type": 0}, headers=headers.code)
     
     # use code to get cred
     cred_response = session.post(
         "https://zonai.skport.com/web/v1/user/auth/generate_cred_by_code",
-        headers=headers.cred_headers,
+        headers=headers.cred,
         json={
             "kind": 1,
             "code": code.json()["data"]["code"],
@@ -45,7 +44,7 @@ def authenticate(login_required: bool = True, token: str | None = None):
     refresh_response = session.get(
         "https://zonai.skport.com/web/v1/auth/refresh",
         headers={
-            **headers.cred_headers,
+            **headers.cred,
             "cred": cred,
         },
         timeout=30

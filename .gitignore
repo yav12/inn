@@ -225,8 +225,8 @@ __marimo__/
 .streamlit/secrets.toml
 
 #ignore the certain files cuz it has my stuff
-card.json
-wiki.json
 *.har
 #ignore my gimp project
 *.xcf
+#ignore the cache folder
+cache/

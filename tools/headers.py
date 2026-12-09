@@ -6,7 +6,7 @@ import time
 class headers:
     """Headers for requests to the skport API."""
     # for authentication (get request to as.gryphline.com/user/info/v1/basic)
-    skport_headers = { 
+    skport = { 
         "accept": "application/json",
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
         "sec-fetch-dest": "empty",
@@ -17,7 +17,7 @@ class headers:
     }
 
     # for authentication (post request to as.gryphline.com/user/oauth2/v2/grant)
-    code_headers = {
+    code = {
         "Accept": "application/json",
         "Accept-Encoding": "gzip, deflate, br, zstd",
         "Accept-Language": "en-US,en;q=0.9",
@@ -42,15 +42,15 @@ class headers:
     }
 
     # for authentication (post request to zonai.skport.com/web/v1/user/auth/generate_cred_by_code)
-    cred_headers = {
+    cred = {
     "Accept": "application/json",
     "Content-Type": "application/json",
     "Origin": "https://www.skport.com",
     "Referer": "https://www.skport.com/",
-    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64; rv:163.0) Gecko/20100101 Firefox/163.0"
+    "User-Agent": code["User-Agent"]
     }
 
-    common_headers = {
+    common = {
         "Content-Type": "application/json",
         "User-Agent": (
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -68,7 +68,7 @@ class headers:
         "sk-language": "zh-tw",
     }
 
-    wiki_headers = {
+    wiki = {
         "Accept": "*/*",
         "Accept-Language": "en-US,en;q=0.9",
         "Content-Type": "application/json",
@@ -78,7 +78,7 @@ class headers:
         "sec-fetch-mode": "cors",
         "sec-fetch-site": "same-site",
         "sk-language": "en",
-        "User-Agent": code_headers["User-Agent"],
+        "User-Agent": code["User-Agent"],
     }
 
 
