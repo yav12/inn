@@ -6,7 +6,8 @@ from urllib.parse import urlencode
 import requests
 from dotenv import load_dotenv
 
-from . import headers
+from .headers import headers
+from . import cache
 
 project_dir = Path(__file__).resolve().parents[1]
 load_dotenv(project_dir / ".env")
@@ -40,7 +41,7 @@ def _refresh_salt(session: requests.Session, cred: str) -> str:
 
 
 def _request_wiki_catalog(
-    session: requests.Session, cred: str, salt: str
+    session: requests.Session, salt: str
 ) -> requests.Response:
     endpoint_path = "/web/v1/wiki/item/catalog"
     params = {"onlyOnline": "false"}
@@ -56,14 +57,18 @@ def _request_wiki_catalog(
         headers={
             **headers.wiki_headers,
             **signed_headers,
-            "cred": cred,
         },
         timeout=30,
     )
 
 
-def wikifetch() -> int:
+def wikifetch():
     """Fetch the wiki catalog and save it to the project root."""
+
+    # check if the wiki was refreshed in the last hour
+    if cache.wiki():
+        return
+
     session = requests.Session()
 
     grant_response = session.post(
@@ -93,10 +98,10 @@ def wikifetch() -> int:
     cred = _response_field(cred_response, "cred", "credential")
 
     salt = _refresh_salt(session, cred)
-    wiki_response = _request_wiki_catalog(session, cred, salt)
+    wiki_response = _request_wiki_catalog(session, salt)
     if wiki_response.status_code == 401:
         salt = _refresh_salt(session, cred)
-        wiki_response = _request_wiki_catalog(session, cred, salt)
+        wiki_response = _request_wiki_catalog(session, salt)
     wiki_response.raise_for_status()
 
     wiki_data = wiki_response.json()
@@ -106,8 +111,12 @@ def wikifetch() -> int:
     if not isinstance(catalog, list) or not catalog:
         raise RuntimeError("wiki catalog response contained no entries")
 
-    output_path = project_dir / "wiki.json"
+    output_path = project_dir /"cache" / "wiki.json"
     with output_path.open("w", encoding="utf-8") as file:
         json.dump(wiki_data, file, ensure_ascii=False, indent=4)
 
     return 0
+
+def operatorfetch():
+    """update the list of current operators and save it to cache"""
+    
