@@ -93,9 +93,8 @@ async def wiki(interaction: discord.Interaction, category: wiki_list, query: str
         else:
             return await interaction.followup.send(f"Operator not found.")
 
-        embed = discord.Embed(title=query.capitalize(), color=discord.Color.blue())
-        embed.set_image(url=json.load(open(wikifetch.project_dir / "cache" / f"{operator_id}.json", "r", encoding="utf-8"))["data"]["item"]["document"]["extraInfo"]["illustration"])
-        return await interaction.followup.send(embed=embed)
+
+        return await interaction.followup.send(embed=operator_embed(operator_id))
     return await interaction.followup.send(f"Category {category.value} is not yet implemented.")
 
 def find_operator(operator: str) -> str | None:
@@ -142,3 +141,37 @@ def find_operator(operator: str) -> str | None:
                     item_id = item.get("itemId")
                     return str(item_id) if item_id is not None else None
     return None
+
+def operator_embed(operator_id: str) -> discord.Embed:
+    """embed builder for chosen operator"""
+    
+    embed = discord.Embed(title=f"Operator {operator_id}", color=discord.Color.blue())
+    
+    project_dir = wikifetch.project_dir
+    operator_path = project_dir / "cache" / f"{operator_id}.json"
+    try:
+        with operator_path.open("r", encoding="utf-8") as f:
+            operator_data = json.load(f)
+    except (OSError, json.JSONDecodeError):
+        logger.exception("Failed to read operator data from cache")
+        return embed
+
+    data = operator_data.get("data")
+    if not isinstance(data, dict):
+        return embed
+    item = data.get("item")
+    if not isinstance(item, dict):
+        return embed
+    document = item.get("document")
+    if not isinstance(document, dict):
+        return embed
+    extra_info = document.get("extraInfo")
+    if not isinstance(extra_info, dict):
+        return embed
+    illustration_url = extra_info.get("illustration")
+    if not isinstance(illustration_url, str):
+        return embed
+
+    
+    embed.set_image(url=illustration_url)
+    return embed

@@ -69,7 +69,7 @@ def wiki_index_update() -> None:
     except FileNotFoundError:
         pass
     else:
-        if cache_mtime > time() - 3600:
+        if cache_mtime > time() - 36000:
             return
 
     session = requests.Session()
@@ -101,7 +101,7 @@ def wikifetch(item_id: str) -> None:
     except FileNotFoundError:
         pass
     else:
-        if cache_mtime > time() - 3600:
+        if cache_mtime > time() - 36000:
             return
 
     # make the request
