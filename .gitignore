@@ -230,3 +230,4 @@ __marimo__/
 *.xcf
 #ignore the cache folder
 cache/
+testing/

@@ -68,17 +68,3 @@ class headers:
         "sk-language": "zh-tw",
     }
 
-    wiki = {
-        "Accept": "*/*",
-        "Accept-Language": "en-US,en;q=0.9",
-        "Content-Type": "application/json",
-        "Origin": "https://wiki.skport.com",
-        "Referer": "https://wiki.skport.com/",
-        "sec-fetch-dest": "empty",
-        "sec-fetch-mode": "cors",
-        "sec-fetch-site": "same-site",
-        "sk-language": "en",
-        "User-Agent": code["User-Agent"],
-    }
-
-
